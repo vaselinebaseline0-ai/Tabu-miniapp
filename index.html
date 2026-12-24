@@ -17,18 +17,44 @@
             color: #ffffff;
             padding-bottom: 80px;
         }
-        .header {
-            padding: 20px;
+                .header {
+            padding: 20px 20px 15px 20px;
             background-color: #1a1a1a;
             border-bottom: 1px solid #2a2a2a;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            text-align: center;
         }
-        .header-content {
+        .header-top {
             display: flex;
             align-items: center;
             gap: 12px;
+        }
+        .header-subtitle {
+            margin-top: 12px;
+            margin-left: 60px;
+            font-size: 14px;
+            color: #e0e0e0;
+            letter-spacing: 1.5px;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(255, 77, 77, 0.6);
+            animation: subtitleGlow 3s ease-in-out infinite alternate;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(255, 77, 77, 0.1);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            transition: 0.3s;
+        }
+        .header-subtitle:hover {
+            background: rgba(255, 77, 77, 0.2);
+            border-color: #ff4d4d;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+        }
+        @keyframes subtitleGlow {
+            from { text-shadow: 0 0 5px rgba(255, 77, 77, 0.3); }
+            to { text-shadow: 0 0 12px rgba(255, 77, 77, 0.8); }
         }
         .logo {
             width: 55px;
@@ -159,12 +185,11 @@
 <body>
 
 <header class="header">
-    <div class="header-content">
+    <div class="header-top">
         <img src="logo.jpg" alt="Логотип ТАБУ" class="logo">
         <h1 class="fire-title">ТАБУ</h1>
     </div>
-     <p style="color: white; font-size: 14px; margin-top: 8px;">По вкусам уточняйте у менеджера</p>
-    </div>
+     <div class="header-subtitle">По вкусам уточняйте у менеджера</div>
 </header>
 
 <div class="tabs">
