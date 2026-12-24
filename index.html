@@ -15,17 +15,59 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #121212;
             color: #ffffff;
-            padding-bottom: 80px; /* место для корзины */
+            padding-bottom: 80px;
         }
-        header {
+        /* Шапка с логотипом и огнем */
+        .header {
             padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid #2a2a2a;
             background-color: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        h1 {
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.7);
+        }
+        .fire-title {
+            font-size: 32px;
+            font-weight: bold;
             color: #ff4d4d;
-            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 
+                0 0 5px #ff0000,
+                0 0 10px #ff0000,
+                0 0 20px #ff4d4d,
+                0 0 40px #ff4d4d,
+                0 0 80px #ff4d4d;
+            animation: fireGlow 2s ease-in-out infinite alternate;
+        }
+        @keyframes fireGlow {
+            from {
+                text-shadow: 
+                    0 0 5px #ff0000,
+                    0 0 10px #ff0000,
+                    0 0 20px #ff4d4d,
+                    0 0 40px #ff4d4d;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #ff0000,
+                    0 0 20px #ff0000,
+                    0 0 40px #ff4d4d,
+                    0 0 60px #ff4d4d,
+                    0 0 100px #ff4d4d;
+            }
         }
         .tabs {
             display: flex;
@@ -135,8 +177,11 @@
 </head>
 <body>
 
-<header>
-    <h1>ТАБУ</h1>
+<header class="header">
+    <div class="header-content">
+        <img src="logo.jpg" alt="Логотип ТАБУ" class="logo">
+        <h1 class="fire-title">ТАБУ</h1>
+    </div>
 </header>
 
 <div class="tabs">
@@ -155,7 +200,6 @@
     const tg = window.Telegram.WebApp;
     tg.expand();
 
-    // --- ДАННЫЕ КАТАЛОГА (потом заменим на реальные) ---
     const catalogData = {
         esdn: [
             { id: 1, name: 'Ultima 10000', price: '1100 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=HQD' },
@@ -226,7 +270,6 @@
         tg.showAlert(text);
     }
 
-    // Инициализация
     renderCatalog();
 </script>
 
