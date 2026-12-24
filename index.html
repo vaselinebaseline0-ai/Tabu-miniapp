@@ -17,7 +17,6 @@
             color: #ffffff;
             padding-bottom: 80px;
         }
-        /* Шапка с логотипом и огнем */
         .header {
             padding: 20px;
             background-color: #1a1a1a;
@@ -44,30 +43,12 @@
             color: #ff4d4d;
             text-transform: uppercase;
             letter-spacing: 3px;
-            text-shadow: 
-                0 0 5px #ff0000,
-                0 0 10px #ff0000,
-                0 0 20px #ff4d4d,
-                0 0 40px #ff4d4d,
-                0 0 80px #ff4d4d;
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff4d4d, 0 0 40px #ff4d4d, 0 0 80px #ff4d4d;
             animation: fireGlow 2s ease-in-out infinite alternate;
         }
         @keyframes fireGlow {
-            from {
-                text-shadow: 
-                    0 0 5px #ff0000,
-                    0 0 10px #ff0000,
-                    0 0 20px #ff4d4d,
-                    0 0 40px #ff4d4d;
-            }
-            to {
-                text-shadow: 
-                    0 0 10px #ff0000,
-                    0 0 20px #ff0000,
-                    0 0 40px #ff4d4d,
-                    0 0 60px #ff4d4d,
-                    0 0 100px #ff4d4d;
-            }
+            from { text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff4d4d, 0 0 40px #ff4d4d; }
+            to { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff4d4d, 0 0 60px #ff4d4d, 0 0 100px #ff4d4d; }
         }
         .tabs {
             display: flex;
@@ -200,18 +181,46 @@
     const tg = window.Telegram.WebApp;
     tg.expand();
 
+    // --- ДАННЫЕ КАТАЛОГА (пути к картинкам без папки img/) ---
     const catalogData = {
         esdn: [
-            { id: 1, name: 'Ultima 10000', price: '1100 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=HQD' },
-            { id: 2, name: 'Waka 20000', price: '2000 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=Waka' },
-            { id: 3, name: 'Pro Max 15000', price: '1300 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=Pro' },
-            { id: 4, name: 'Lost Mary OS25000', price: '1600 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=Lost' }
+            { id: 1, name: 'Ultima 10000', price: '1100 руб', image: 'HQD_ULTIMA.jpg' },
+            { id: 2, name: 'Pro Max 15000', price: '1300 руб', image: 'MAX_15000.jpg' },
+            { id: 3, name: 'Glaze Plus 16000', price: '1600 руб', image: 'GLAZE_16000.jpg' },
+            { id: 4, name: 'Waka 20000', price: '2000 руб', image: 'WAKA_20000.jpg' },
+            { id: 5, name: 'Waka Light 25000', price: '1500 руб', image: 'WAKA_LIGHT_25000.jpg' },
+            { id: 6, name: 'Waka Light 8000', price: '1000 руб', image: 'WAKA_LIGHT_8000.jpg' },
+            { id: 7, name: 'Plonq 600', price: '700 руб', image: 'PLONQ_600.jpg' },
+            { id: 8, name: 'Plonq 1500', price: '950 руб', image: 'PLONQ_1500.jpg' },
+            { id: 9, name: 'Plonq 4000', price: '1350 руб', image: 'PLONQ_4000.jpg' },
+            { id: 10, name: 'Plonq 10000', price: '2300 руб', image: 'PLONQ_10000.jpg' },
+            { id: 11, name: 'Roqy by Plonq 20000', price: '1800 руб', image: 'PLONQ_20000.jpg' },
+            { id: 12, name: 'Plonq Prime 12000', price: '2500 руб', image: 'PLONQ_12000.jpg' },
+            { id: 13, name: 'Lost Mary BGE 10000', price: '900 руб', image: 'BGE_10000.jpg' },
+            { id: 14, name: 'Lost Mary X-LINK', price: '1500 руб', image: 'LM_XLINK.jpg' },
+            { id: 15, name: 'Lost Mary OS25000', price: '1600 руб', image: 'LM_25000.jpg' },
+            { id: 16, name: 'Lost Mary AIR 22000', price: '1600 руб', image: 'AIR_22000.jpg' },
+            { id: 17, name: 'Lost Mary MO30000+', price: '1500 руб', image: 'LM_30000+.jpg' },
+            { id: 18, name: 'Lost Mary BM26000', price: '1700 руб', image: 'LM_26000.jpg' },
+            { id: 19, name: 'Inflave Alpha 25000', price: '2200 руб', image: 'INFLAVE_25000.jpg' },
+            { id: 20, name: 'Brusko Split S 1200', price: '300 руб', image: 'BRUSKO_1200.jpg' },
+            { id: 21, name: 'Puffmi Flora 25000', price: '1700 руб', image: 'FLORA_25000.jpg' },
+            { id: 22, name: 'Puffmi Pure 12000', price: '700 руб', image: 'PURE_12000.jpg' },
+            { id: 23, name: 'Puffmi Dura+ 9000', price: '1600 руб', image: 'DURA_9000.jpg' },
+            { id: 24, name: 'Rick and Morty BAD Trip 25000', price: '1600 руб', image: 'BAD_TRIP_25000.jpg' },
+            { id: 25, name: 'Rick and Morty BAD Acid 30000', price: '1700 руб', image: 'BAD_ACID_30000.jpg' },
+            { id: 26, name: 'Pafos 20000', price: '2200 руб', image: 'PAFOS_20000.jpg' },
+            { id: 27, name: 'QWERTY 20000', price: '1400 руб', image: 'QWERTY_20000.jpg' }
         ],
         liquids: [
-            { id: 5, name: 'Camel', price: '400 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Camel' },
-            { id: 6, name: 'Chrome', price: '500 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Chrome' },
-            { id: 7, name: 'Plonq', price: '900 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Plonq' },
-            { id: 8, name: 'Duall Extra', price: '400 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Duall' }
+            { id: 28, name: 'Camel', price: '400 руб', image: 'CAMEL.jpg' },
+            { id: 29, name: 'Chrome', price: '500 руб', image: 'CHROME.jpg' },
+            { id: 30, name: 'Duall Extra', price: '400 руб', image: 'DUALL_EXTRA.jpg' },
+            { id: 31, name: 'Plonq', price: '900 руб', image: 'PLONQ_LIQUID.jpg' },
+            { id: 32, name: 'Rell', price: '590 руб', image: 'RELL.jpg' },
+            { id: 33, name: 'Skala', price: '400 руб', image: 'SKALA.jpg' },
+            { id: 34, name: 'VLIQ x SLURM', price: '750 руб', image: 'VLIQ_SLURM.jpg' },
+            { id: 35, name: 'ИндивиDuall', price: '400 руб', image: 'INDIVIDUALL.jpg' }
         ]
     };
 
@@ -230,12 +239,11 @@
         const catalogEl = document.getElementById('catalog');
         const items = catalogData[currentTab];
         catalogEl.innerHTML = '';
-        
         items.forEach(item => {
             const card = document.createElement('div');
             card.className = 'card';
             card.innerHTML = `
-                <img src="${item.image}" alt="${item.name}">
+                <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'">
                 <div class="card-info">
                     <div>
                         <div class="card-name">${item.name}</div>
