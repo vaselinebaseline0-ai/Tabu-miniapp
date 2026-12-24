@@ -3,58 +3,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ТАБУ Mini App</title>
-    <!-- Подключаем SDK Телеграма -->
+    <title>ТАБУ — Витрина</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #1a1a1a;
-            color: #ffffff;
-            text-align: center;
-            padding: 20px;
+        * {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding-bottom: 80px; /* место для корзины */
+        }
+        header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #2a2a2a;
+            background-color: #1a1a1a;
         }
         h1 {
             color: #ff4d4d;
+            font-size: 28px;
         }
-        .btn {
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 0 20px;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background-color: #2a2a2a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab.active {
+            background-color: #ff4d4d;
+            font-weight: bold;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+        }
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background-color: #2a2a2a;
+        }
+        .card-info {
+            padding: 10px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+        .card-price {
+            color: #ff4d4d;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .add-btn {
             background-color: #ff4d4d;
             color: white;
             border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            border-radius: 10px;
-            margin-top: 20px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .add-btn:active {
+            background-color: #cc0000;
+        }
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e1e1e;
+            border-top: 1px solid #2a2a2a;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-bar button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
         }
-        .btn:active {
-            background-color: #cc0000;
+        .cart-count {
+            background-color: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 14px;
+            margin-left: 5px;
         }
     </style>
 </head>
 <body>
-    <h1>Добро пожаловать в ТАБУ! 🖤</h1>
-    <p id="user-name">Загрузка...</p>
-    <button class="btn" onclick="showAlert()">Нажми меня</button>
 
-    <script>
-        // Инициализация Telegram Web App
-        const tg = window.Telegram.WebApp;
-        tg.expand(); // Разворачиваем на весь экран
+<header>
+    <h1>ТАБУ</h1>
+</header>
 
-        // Получаем имя пользователя из Телеграма
-        const user = tg.initDataUnsafe?.user;
-        if (user) {
-            document.getElementById('user-name').innerText = `Привет, ${user.first_name}!`;
-        } else {
-            document.getElementById('user-name').innerText = 'Привет, гость!';
+<div class="tabs">
+    <button class="tab active" onclick="switchTab('esdn')">ЭСДН</button>
+    <button class="tab" onclick="switchTab('liquids')">Жидкости</button>
+</div>
+
+<div id="catalog" class="grid"></div>
+
+<div class="cart-bar">
+    <div>В корзине: <span id="cart-count" class="cart-count">0</span></div>
+    <button onclick="openCart()">🛒 Корзина</button>
+</div>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    // --- ДАННЫЕ КАТАЛОГА (потом заменим на реальные) ---
+    const catalogData = {
+        esdn: [
+            { id: 1, name: 'Ultima 10000', price: '1100 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=HQD' },
+            { id: 2, name: 'Waka 20000', price: '2000 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=Waka' },
+            { id: 3, name: 'Pro Max 15000', price: '1300 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=Pro' },
+            { id: 4, name: 'Lost Mary OS25000', price: '1600 руб', image: 'https://via.placeholder.com/150/ff4d4d/ffffff?text=Lost' }
+        ],
+        liquids: [
+            { id: 5, name: 'Camel', price: '400 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Camel' },
+            { id: 6, name: 'Chrome', price: '500 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Chrome' },
+            { id: 7, name: 'Plonq', price: '900 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Plonq' },
+            { id: 8, name: 'Duall Extra', price: '400 руб', image: 'https://via.placeholder.com/150/4d79ff/ffffff?text=Duall' }
+        ]
+    };
+
+    let currentTab = 'esdn';
+    let cart = [];
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab').forEach((el, index) => {
+            el.classList.toggle('active', (index === 0 && tab === 'esdn') || (index === 1 && tab === 'liquids'));
+        });
+        renderCatalog();
+    }
+
+    function renderCatalog() {
+        const catalogEl = document.getElementById('catalog');
+        const items = catalogData[currentTab];
+        catalogEl.innerHTML = '';
+        
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${item.image}" alt="${item.name}">
+                <div class="card-info">
+                    <div>
+                        <div class="card-name">${item.name}</div>
+                        <div class="card-price">${item.price}</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart(${item.id}, '${item.name}')">В корзину</button>
+                </div>
+            `;
+            catalogEl.appendChild(card);
+        });
+    }
+
+    function addToCart(id, name) {
+        cart.push({ id, name });
+        updateCartCount();
+        tg.showAlert(`✅ ${name} добавлен в корзину!`);
+    }
+
+    function updateCartCount() {
+        document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    function openCart() {
+        if (cart.length === 0) {
+            tg.showAlert('Корзина пуста 😅');
+            return;
         }
+        let text = '🛒 Ваша корзина:\n';
+        cart.forEach((item, i) => {
+            text += `${i + 1}. ${item.name}\n`;
+        });
+        tg.showAlert(text);
+    }
 
-        // Функция для кнопки
-        function showAlert() {
-            tg.showAlert("Привет от Мини-приложения ТАБУ!");
-        }
-    </script>
+    // Инициализация
+    renderCatalog();
+</script>
+
 </body>
 </html>
