@@ -205,8 +205,15 @@
 </div>
 
 <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+   const tg = window.Telegram?.WebApp || null;
+if (tg) tg.expand();
+    function showAlert(text) {
+    if (tg && tg.showAlert) {
+        tg.showAlert(text);
+    } else {
+        alert(text);
+    }
+}
 
     // --- ДАННЫЕ КАТАЛОГА (пути к картинкам без папки img/) ---
     const catalogData = {
@@ -288,7 +295,7 @@
     function addToCart(id, name) {
         cart.push({ id, name });
         updateCartCount();
-        tg.showAlert(`✅ ${name} добавлен в корзину!`);
+        showAlert(`✅ ${name} добавлен в корзину!`);
     }
 
     function updateCartCount() {
@@ -297,14 +304,14 @@
 
     function openCart() {
         if (cart.length === 0) {
-            tg.showAlert('Корзина пуста 😅');
+            showAlert('Корзина пуста 😅');
             return;
         }
         let text = '🛒 Ваша корзина:\n';
         cart.forEach((item, i) => {
             text += `${i + 1}. ${item.name}\n`;
         });
-        tg.showAlert(text);
+        showAlert(text);
     }
 
     renderCatalog();
